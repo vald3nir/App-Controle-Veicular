@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package com.vald3nir.controleveicular.presentation.features.veiculo
+package com.vald3nir.controleveicular.presentation.features.vehicles.veiculo
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.vald3nir.controleveicular.domain.models.CategoriaLancamento
 import com.vald3nir.controleveicular.presentation.components.TelaBase
+import com.vald3nir.controleveicular.presentation.features.veiculo.VeiculoViewModel
 
 private fun CategoriaLancamento.icone(): ImageVector = when (this) {
     CategoriaLancamento.ABASTECIMENTO -> Icons.Default.LocalGasStation

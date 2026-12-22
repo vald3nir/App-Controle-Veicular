@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package com.vald3nir.controleveicular.presentation.features.lancamentos
+package com.vald3nir.controleveicular.presentation.features.reports.lancamentos
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

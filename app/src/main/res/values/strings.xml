@@ -1,3 +1,20 @@
 <resources>
     <string name="app_name">Controle Veicular</string>
+
+    <!-- ============ HOME EMPTY STATE ============ -->
+    <string name="home_empty_state_btn_label">Inserir novo veiculo</string>
+    <string name="home_empty_state_message">Sem veiculos cadastrados</string>
+
+    <!-- ============ ADD VEHICLE DIALOG ============ -->
+    <string name="add_vehicle_dialog_title">Novo veículo</string>
+    <string name="add_vehicle_dialog_plate_label">Placa</string>
+    <string name="add_vehicle_dialog_description_label">Descrição (ex.: Fiat Uno 2015)</string>
+    <string name="add_vehicle_dialog_type_label">Tipo de veículo</string>
+    <string name="add_vehicle_dialog_btn_save">Salvar</string>
+    <string name="add_vehicle_dialog_btn_cancel">Cancelar</string>
+
+    <!-- ============ LOGOUT DIALOG ============ -->
+    <string name="logout_dialog_title">Trocar de usuário</string>
+    <string name="logout_dialog_btn_confirm">Sair</string>
+    <string name="logout_dialog_btn_cancel">Cancelar</string>
 </resources>

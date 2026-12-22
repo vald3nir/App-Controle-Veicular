@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package com.vald3nir.controleveicular.presentation.features.relatorio
+package com.vald3nir.controleveicular.presentation.features.reports.relatorio
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

@@ -1,4 +1,4 @@
-package com.vald3nir.controleveicular.presentation.features.lancamentos
+package com.vald3nir.controleveicular.presentation.features.reports.lancamentos
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
@@ -7,7 +7,7 @@ import com.vald3nir.controleveicular.domain.models.Veiculo
 import com.vald3nir.controleveicular.domain.models.campos
 import com.vald3nir.controleveicular.domain.models.validar
 import com.vald3nir.controleveicular.domain.models.valoresIniciais
-import com.vald3nir.controleveicular.presentation.navigation.Rotas
+import com.vald3nir.controleveicular.presentation.features.app.AppRoutes
 import com.vald3nir.controleveicular.repository.ControleVeicularRepository
 import com.vald3nir.toolkit.core.baseclasses.BaseViewModel
 import com.vald3nir.toolkit.core.baseclasses.BaseViewModelParameters
@@ -28,9 +28,9 @@ internal class FormularioViewModel @Inject constructor(
     parameters: BaseViewModelParameters,
 ) : BaseViewModel(parameters) {
 
-    private val veiculoId: Long = checkNotNull(savedStateHandle.get<Long>(Rotas.ARG_VEICULO))
+    private val veiculoId: Long = checkNotNull(savedStateHandle.get<Long>(AppRoutes.VEHICLE_ID))
     val categoria: CategoriaLancamento =
-        CategoriaLancamento.valueOf(checkNotNull(savedStateHandle.get<String>(Rotas.ARG_CATEGORIA)))
+        CategoriaLancamento.valueOf(checkNotNull(savedStateHandle.get<String>(AppRoutes.ARG_CATEGORIA)))
     val campos = categoria.campos()
 
     private val _valores = MutableStateFlow(campos.valoresIniciais())
