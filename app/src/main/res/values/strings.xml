@@ -1,3 +1,50 @@
 <resources>
     <string name="app_name">Controle Veicular</string>
+
+    <!-- ============ GLOBAL ACTIONS ============ -->
+    <string name="global_empty_state_message">Sem itens cadastrados</string>
+    <string name="global_empty_state_btn_label">Adicionar</string>
+    <string name="global_item_value">Valor do item</string>
+    <string name="global_item_description">Descrição do item</string>
+    <string name="global_vehicle_mileage">Quilometragem do veículo</string>
+    <string name="global_liters">Quantidade de litros</string>
+    <string name="global_hours">Quantidade de horas de carga</string>
+    <string name="global_select_date">Selecione uma data</string>
+    <string name="global_date_placeholder">dia/mês/ano</string>
+
+    <!-- ============ HOME EMPTY STATE ============ -->
+    <string name="home_empty_state_btn_label">Inserir novo veiculo</string>
+    <string name="home_empty_state_message">Sem veiculos cadastrados</string>
+
+    <!-- ============ ADD VEHICLE DIALOG ============ -->
+    <string name="add_vehicle_dialog_title">Novo veículo</string>
+    <string name="add_vehicle_dialog_plate_label">Placa</string>
+    <string name="add_vehicle_dialog_description_label">Descrição (ex.: Fiat Uno 2015)</string>
+    <string name="add_vehicle_dialog_type_label">Tipo de veículo</string>
+    <string name="add_vehicle_dialog_btn_save">Salvar</string>
+    <string name="add_vehicle_dialog_btn_cancel">Cancelar</string>
+
+    <!-- ============ LOGOUT DIALOG ============ -->
+    <string name="logout_dialog_title">Trocar de usuário</string>
+    <string name="logout_dialog_btn_confirm">Sair</string>
+    <string name="logout_dialog_btn_cancel">Cancelar</string>
+
+    <!-- ============ VEHICLE DETAILS ============ -->
+    <string name="vehicle_details_title">Seleção de Serviços</string>
+
+    <!-- ============ ACCESSORIES REPORT ============ -->
+    <string name="home_accessories_title">Compra de peças ou acessorios</string>
+    <string name="create_accessories_title">Novo item</string>
+    <string name="edit_accessories_title">Edição de item</string>
+
+    <!-- ============ FUEL SUPPLY REPORT ============ -->
+    <string name="home_fuel_supply_title">Abastecimento</string>
+    <string name="create_fuel_supply_title">Novo item</string>
+    <string name="edit_fuel_supply_title">Edição de item</string>
+    <string name="type_fuel_supply_label">tipo de combustivel</string>
+
+    <!-- ============ SELECT DATE ============ -->
+    <string name="select_date">Selecionar data</string>
+    <string name="selected_date_">Data selecionada: %1$s</string>
+    <string name="select_date_description">Selecione a data de compra</string>
 </resources>

@@ -17,15 +17,18 @@ plugins {
 
 android {
     namespace = "com.vald3nir.controleveicular"
+    val parameters = AppEnvironmentParameters.from(envFilePath = "/home/vald3nir/Documentos/GitHub/environments/app-controle-veicular/param.env")
     defaultConfig {
         applicationId = namespace
         versionCode = 1
         versionName = "2026.1.0"
-        buildConfigField("int", "DB_VERSION", versionCode.toString())
-        buildConfigField("boolean", "ENABLE_API_MOCK", false.toString())
-        buildConfigField("String", "BASE_API", "\"http://192.168.1.0:5000/api/\"")
+        buildConfigField("String", "APP_PRIVACY_POLICY_URL", parameters.appPrivacyPolicyURL)
+        buildConfigField("String", "APP_TERMS_USE_URL", parameters.termsUseURL)
+        buildConfigField("String", "WEB_GOOGLE_CLIENT_ID", parameters.webGoogleClientID)
+        buildConfigField("int", "DB_VERSION", versionCode.toString()) // todo valdenir remover
+        buildConfigField("String", "SUPABASE_URL", parameters.supabaseUrl)
+        buildConfigField("String", "SUPABASE_KEY", parameters.supabaseKey)
     }
-    val parameters = AppEnvironmentParameters.from(envFilePath = "/home/vald3nir/Documentos/GitHub/environments/app-controle-veicular/param.env")
     setupSigningConfigs(parameters = parameters)
     buildTypes.configureEach {
         extensions.configure<CrashlyticsExtension> {
