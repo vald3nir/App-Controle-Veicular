@@ -10,7 +10,6 @@ import com.vald3nir.toolkit.core.utils.security.generateUUID
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import javax.inject.Inject
@@ -45,43 +44,36 @@ internal class VehicleUseCase @Inject constructor(
         stateFlow.value = null
     }
 
-    fun vehiclesStateFlow(): Flow<List<VehicleDTO>?> = stateFlow.onStart {
+    fun loadItemsStateFlow(): Flow<List<VehicleDTO>?> = stateFlow.onStart {
         if (stateFlow.value == null) {
             log("vehiclesStateFlow -> cache empty, triggering load")
             updateStateFlow()
         }
     }
 
-    fun vehicleByIdFlow(uuid: String): Flow<VehicleDTO?> = vehiclesStateFlow()
+    fun loadByIdFlow(uuid: String): Flow<VehicleDTO?> = loadItemsStateFlow()
         .map { vehicles -> vehicles?.firstOrNull { it.uuid == uuid } }
         .distinctUntilChanged()
 
-    suspend fun insertVehicle(vehicle: VehicleDTO) {
-        val newItem = vehicle.copy(
+    suspend fun insertItem(item: VehicleDTO) {
+        val newItem = item.copy(
             uuid = generateUUID(),
             owner = userEmail(),
             updatedAt = getISODate(),
         )
-        log("insertVehicle -> ${vehicle.toJson()}")
+        log("insert item -> ${newItem.toJson()}")
         dataSource.insert(newItem)
         updateStateFlow()
     }
 
-    suspend fun updateVehicle(vehicle: VehicleDTO) {
-        log("updateVehicle -> ${vehicle.toJson()}")
-        dataSource.update(vehicle)
+    suspend fun updateItem(item: VehicleDTO) {
+        log("update item -> ${item.toJson()}")
+        dataSource.update(item)
         updateStateFlow()
     }
 
-    fun getVehicleById(vehicleId: String) = flow {
-        log("getVehicleById -> uuid=$vehicleId")
-        val vehicle = dataSource.loadById(vehicleId)
-        log("getVehicleById -> ${vehicle?.toJson()}")
-        emit(vehicle)
-    }
-
-    suspend fun deleteVehicle(vehicleId: String) {
-        log("deleteVehicle -> uuid=$vehicleId")
+    suspend fun deleteItem(vehicleId: String) {
+        log("delete item -> uuid=$vehicleId")
         dataSource.delete(vehicleId)
         updateStateFlow()
     }

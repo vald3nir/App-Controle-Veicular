@@ -1,4 +1,4 @@
-package com.vald3nir.controleveicular.presentation.features.vehicles.selection
+package com.vald3nir.controleveicular.presentation.features.vehicles.home
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,7 +18,7 @@ internal fun LogoutDialog(
 ) {
     ToolkitAlertDialog(
         onDismissRequest = onDismissDialog,
-        title = stringResource(R.string.logout_dialog_title),
+        title = stringResource(R.string.auth_logout_dialog_title),
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(ToolkitSpacingSm)) {
                 ToolkitProfileContent(
@@ -29,8 +29,8 @@ internal fun LogoutDialog(
                 )
             }
         },
-        btnConfirmLabel = stringResource(R.string.logout_dialog_btn_confirm),
-        btnCancelLabel = stringResource(R.string.logout_dialog_btn_cancel),
+        btnConfirmLabel = stringResource(R.string.auth_logout_confirm_button),
+        btnCancelLabel = stringResource(R.string.auth_logout_cancel_button),
         onConfirm = {
             onDismissDialog()
             onConfirm()

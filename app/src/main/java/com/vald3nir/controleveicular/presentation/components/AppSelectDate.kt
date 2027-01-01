@@ -25,20 +25,20 @@ internal fun AppSelectDate(
     val datePickerDialog = toolkitDatePickerDialog(context = context, onSelect = onSelectDate)
     Column(modifier = modifier) {
         ToolkitText(
-            text = stringResource(R.string.select_date_description),
+            text = stringResource(R.string.global_date_picker_description),
             style = textStyle
         )
         if (selectedDate.isNotEmpty()) {
             ToolkitSpaceHeight()
             ToolkitText(
-                text = stringResource(R.string.selected_date_, selectedDate.isoToShortDate()),
+                text = stringResource(R.string.global_date_picker_selected, selectedDate.isoToShortDate()),
                 style = textStyle
             )
         }
         ToolkitSpaceHeight()
         ToolkitLinkButton(
             onClick = { datePickerDialog.show() },
-            label = stringResource(R.string.select_date),
+            label = stringResource(R.string.global_date_picker_button),
         )
     }
 }

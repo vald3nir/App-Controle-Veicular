@@ -1,50 +1,81 @@
 <resources>
     <string name="app_name">Controle Veicular</string>
 
-    <!-- ============ GLOBAL ACTIONS ============ -->
+    <!-- ============ GLOBAL ============ -->
     <string name="global_empty_state_message">Sem itens cadastrados</string>
-    <string name="global_empty_state_btn_label">Adicionar</string>
+    <string name="global_empty_state_button">Adicionar</string>
     <string name="global_item_value">Valor do item</string>
     <string name="global_item_description">Descrição do item</string>
     <string name="global_vehicle_mileage">Quilometragem do veículo</string>
-    <string name="global_liters">Quantidade de litros</string>
-    <string name="global_hours">Quantidade de horas de carga</string>
+    <string name="global_item_type">Tipo</string>
+    <string name="global_item_status">Status</string>
     <string name="global_select_date">Selecione uma data</string>
     <string name="global_date_placeholder">dia/mês/ano</string>
+    <string name="global_date_picker_button">Selecionar data</string>
+    <string name="global_date_picker_selected">Data selecionada: %1$s</string>
+    <string name="global_date_picker_description">Selecione a data</string>
 
-    <!-- ============ HOME EMPTY STATE ============ -->
-    <string name="home_empty_state_btn_label">Inserir novo veiculo</string>
-    <string name="home_empty_state_message">Sem veiculos cadastrados</string>
+    <!-- ============ VEHICLE ============ -->
+    <string name="vehicle_home_empty_state_button">Adicionar veículo</string>
+    <string name="vehicle_home_empty_state_message">Nenhum veículo cadastrado</string>
+    <string name="vehicle_create_title">Novo veículo</string>
+    <string name="vehicle_edit_title">Editar veículo</string>
+    <string name="vehicle_plate_label">Placa</string>
+    <string name="vehicle_description_label">Descrição (ex.: Fiat Uno 2015)</string>
+    <string name="vehicle_type_label">Tipo de veículo</string>
+    <string name="vehicle_services_title">Serviços do veículo</string>
+    <string name="vehicle_mark_as_sold">Marcar veículo como vendido</string>
+    <string name="vehicle_label">Meu Veiculo</string>
+    <string name="services_label">Serviços</string>
 
-    <!-- ============ ADD VEHICLE DIALOG ============ -->
-    <string name="add_vehicle_dialog_title">Novo veículo</string>
-    <string name="add_vehicle_dialog_plate_label">Placa</string>
-    <string name="add_vehicle_dialog_description_label">Descrição (ex.: Fiat Uno 2015)</string>
-    <string name="add_vehicle_dialog_type_label">Tipo de veículo</string>
-    <string name="add_vehicle_dialog_btn_save">Salvar</string>
-    <string name="add_vehicle_dialog_btn_cancel">Cancelar</string>
+    <!-- ============ AUTH ============ -->
+    <string name="auth_logout_dialog_title">Trocar de usuário</string>
+    <string name="auth_logout_confirm_button">Sair</string>
+    <string name="auth_logout_cancel_button">Cancelar</string>
 
-    <!-- ============ LOGOUT DIALOG ============ -->
-    <string name="logout_dialog_title">Trocar de usuário</string>
-    <string name="logout_dialog_btn_confirm">Sair</string>
-    <string name="logout_dialog_btn_cancel">Cancelar</string>
+    <!-- ============ ACCESSORIES ============ -->
+    <string name="accessories_home_title">Peças e acessórios</string>
+    <string name="accessories_create_title">Nova peça ou acessório</string>
+    <string name="accessories_edit_title">Editar peça ou acessório</string>
 
-    <!-- ============ VEHICLE DETAILS ============ -->
-    <string name="vehicle_details_title">Seleção de Serviços</string>
+    <!-- ============ FUEL SUPPLY ============ -->
+    <string name="fuel_supply_home_title">Abastecimentos</string>
+    <string name="fuel_supply_create_title">Novo abastecimento</string>
+    <string name="fuel_supply_edit_title">Editar abastecimento</string>
+    <string name="fuel_supply_type_label">Tipo de combustível</string>
+    <string name="fuel_supply_liters">Quantidade de litros</string>
+    <string name="fuel_supply_hours">Horas de carregamento</string>
 
-    <!-- ============ ACCESSORIES REPORT ============ -->
-    <string name="home_accessories_title">Compra de peças ou acessorios</string>
-    <string name="create_accessories_title">Novo item</string>
-    <string name="edit_accessories_title">Edição de item</string>
+    <!-- ============ MAINTENANCE ============ -->
+    <string name="maintenance_home_title">Manutenções</string>
+    <string name="maintenance_create_title">Nova manutenção</string>
+    <string name="maintenance_edit_title">Editar manutenção</string>
+    <string name="maintenance_recurring">Recorrente</string>
 
-    <!-- ============ FUEL SUPPLY REPORT ============ -->
-    <string name="home_fuel_supply_title">Abastecimento</string>
-    <string name="create_fuel_supply_title">Novo item</string>
-    <string name="edit_fuel_supply_title">Edição de item</string>
-    <string name="type_fuel_supply_label">tipo de combustivel</string>
+    <!-- ============ PURCHASE AND SALES ============ -->
+    <string name="purchase_and_sales_home_title">Compra e venda</string>
+    <string name="purchase_and_sales_create_title">Novo registro de compra ou venda</string>
+    <string name="purchase_and_sales_edit_title">Editar registro de compra ou venda</string>
 
-    <!-- ============ SELECT DATE ============ -->
-    <string name="select_date">Selecionar data</string>
-    <string name="selected_date_">Data selecionada: %1$s</string>
-    <string name="select_date_description">Selecione a data de compra</string>
+    <!-- ============ TAXES ============ -->
+    <string name="taxes_home_title">Impostos e taxas</string>
+    <string name="taxes_create_title">Novo imposto ou taxa</string>
+    <string name="taxes_edit_title">Editar imposto ou taxa</string>
+
+    <!-- ============ TRAFFIC VIOLATIONS ============ -->
+    <string name="traffic_violation_home_title">Multas</string>
+    <string name="traffic_violation_create_title">Nova multa</string>
+    <string name="traffic_violation_edit_title">Editar multa</string>
+
+    <!-- ============ INSURANCE ============ -->
+    <string name="insurance_home_title">Seguros</string>
+    <string name="insurance_create_title">Novo seguro</string>
+    <string name="insurance_edit_title">Editar seguro</string>
+
+    <!-- ============ REPORT ============ -->
+    <string name="report_home_title">Relatório de gastos</string>
+    <string name="report_total_expenses">Total de gastos</string>
+    <string name="report_sales_total">Vendas: %1$s</string>
+    <string name="report_net_result">Resultado líquido (vendas − gastos): %1$s</string>
+
 </resources>

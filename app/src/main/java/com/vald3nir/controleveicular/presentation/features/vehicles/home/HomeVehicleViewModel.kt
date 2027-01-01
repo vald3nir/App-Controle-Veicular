@@ -1,11 +1,15 @@
-package com.vald3nir.controleveicular.presentation.features.vehicles.selection
+package com.vald3nir.controleveicular.presentation.features.vehicles.home
 
 import android.content.Context
 import androidx.lifecycle.viewModelScope
-import com.vald3nir.controleveicular.domain.dtos.VehicleDTO
 import com.vald3nir.controleveicular.presentation.features.auth.startAuthActivity
 import com.vald3nir.controleveicular.repository.usecases.AccessoriesUseCase
 import com.vald3nir.controleveicular.repository.usecases.FuelSupplyUseCase
+import com.vald3nir.controleveicular.repository.usecases.InsuranceUseCase
+import com.vald3nir.controleveicular.repository.usecases.MaintenanceUseCase
+import com.vald3nir.controleveicular.repository.usecases.PurchaseAndSalesUseCase
+import com.vald3nir.controleveicular.repository.usecases.TaxesUseCase
+import com.vald3nir.controleveicular.repository.usecases.TrafficViolationUseCase
 import com.vald3nir.controleveicular.repository.usecases.VehicleUseCase
 import com.vald3nir.toolkit.auth.repository.FirebaseAuthenticator
 import com.vald3nir.toolkit.auth.repository.FirebaseAuthenticator.observeUserLogged
@@ -26,29 +30,34 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-internal class SelectVehicleViewModel @Inject constructor(
+internal class HomeVehicleViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val vehicleUseCase: VehicleUseCase,
     private val accessoriesUseCase: AccessoriesUseCase,
     private val fuelSupplyUseCase: FuelSupplyUseCase,
+    private val insuranceUseCase: InsuranceUseCase,
+    private val trafficViolationUseCase: TrafficViolationUseCase,
+    private val maintenanceUseCase: MaintenanceUseCase,
+    private val purchaseAndSalesUseCase: PurchaseAndSalesUseCase,
+    private val taxesUseCase: TaxesUseCase,
     parameters: BaseViewModelParameters,
 ) : BaseViewModel(parameters) {
 
     private val isRefreshing = MutableStateFlow(false)
 
-    val uiModel: StateFlow<SelectVehicleUiModel> by lazy {
+    val uiModel: StateFlow<HomeVehicleUiModel> by lazy {
         combine(
-            vehicleUseCase.vehiclesStateFlow(),
+            vehicleUseCase.loadItemsStateFlow(),
             observeUserLogged(),
             isRefreshing,
         ) { vehicles, user, refreshing ->
-            SelectVehicleUiModel(
+            HomeVehicleUiModel(
                 user = user,
-                items = vehicles.orEmpty(),
+                items = vehicles.sorteItems(),
                 isRefreshing = refreshing,
             )
         }.onStart { notifyState(BaseUiState.LoadingState) }
-            .catch { emit(SelectVehicleUiModel()) }
+            .catch { emit(HomeVehicleUiModel()) }
             .onEach {
                 if (it.items.isEmpty()) {
                     notifyState(BaseUiState.EmptyState)
@@ -58,21 +67,15 @@ internal class SelectVehicleViewModel @Inject constructor(
             }.stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.WhileSubscribed(5_000),
-                initialValue = SelectVehicleUiModel()
+                initialValue = HomeVehicleUiModel()
             )
-    }
-
-    fun insertVehicle(vehicle: VehicleDTO) {
-        runTaskUiState {
-            vehicleUseCase.insertVehicle(vehicle)
-        }
     }
 
     fun deleteVehicle(id: String) {
         viewModelScope.launch {
             isRefreshing.value = true
             try {
-                vehicleUseCase.deleteVehicle(id)
+                vehicleUseCase.deleteItem(id)
                 clearCache()
             } finally {
                 isRefreshing.value = false
@@ -103,5 +106,10 @@ internal class SelectVehicleViewModel @Inject constructor(
     private fun clearCache() {
         accessoriesUseCase.clearStateFlow()
         fuelSupplyUseCase.clearStateFlow()
+        insuranceUseCase.clearStateFlow()
+        purchaseAndSalesUseCase.clearStateFlow()
+        taxesUseCase.clearStateFlow()
+        trafficViolationUseCase.clearStateFlow()
+        maintenanceUseCase.clearStateFlow()
     }
 }

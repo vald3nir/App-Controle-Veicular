@@ -1,7 +1,6 @@
-package com.vald3nir.controleveicular.presentation.features.vehicles.details
+package com.vald3nir.controleveicular.presentation.features.vehicles.services
 
 import androidx.lifecycle.viewModelScope
-import com.vald3nir.controleveicular.domain.dtos.VehicleDTO
 import com.vald3nir.controleveicular.repository.usecases.VehicleUseCase
 import com.vald3nir.toolkit.core.baseclasses.BaseUiState
 import com.vald3nir.toolkit.core.baseclasses.BaseViewModel
@@ -19,19 +18,19 @@ import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
 @HiltViewModel
-internal class VehicleDetailsViewModel @Inject constructor(
+internal class VehicleServicesViewModel @Inject constructor(
     private val vehicleUseCase: VehicleUseCase,
     parameters: BaseViewModelParameters,
 ) : BaseViewModel(parameters) {
 
     val selectedVehicleIdFlow = MutableStateFlow<String?>(null)
 
-    val uiModel: StateFlow<VehicleDetailsUiModel> = selectedVehicleIdFlow.flatMapLatest { vehicleId ->
+    val uiModel: StateFlow<VehicleServicesUiModel> = selectedVehicleIdFlow.flatMapLatest { vehicleId ->
         if (vehicleId.isNullOrBlank()) {
-            flowOf(VehicleDetailsUiModel(vehicle = null))
+            flowOf(VehicleServicesUiModel(vehicle = null))
         } else {
-            vehicleUseCase.vehicleByIdFlow(vehicleId).map { vehicle ->
-                VehicleDetailsUiModel(vehicle = vehicle)
+            vehicleUseCase.loadByIdFlow(vehicleId).map { vehicle ->
+                VehicleServicesUiModel(vehicle = vehicle)
             }
         }
     }.onStart { notifyState(BaseUiState.LoadingState) }
@@ -39,12 +38,7 @@ internal class VehicleDetailsViewModel @Inject constructor(
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = VehicleDetailsUiModel()
+            initialValue = VehicleServicesUiModel()
         )
 
-    fun updateVehicle(vehicle: VehicleDTO) {
-        runTaskUiState {
-            vehicleUseCase.updateVehicle(vehicle)
-        }
-    }
 }

@@ -49,20 +49,13 @@ private fun ScreenContent(
     onSave: (item: AccessoriesDTO) -> Unit = {},
     onBackPressed: () -> Unit = {},
 ) {
-    var item by remember {
-        mutableStateOf(
-            AccessoriesDTO(
-                vehicleId = vehicleId,
-                date = getShortDate().encodeAppDate()
-            )
-        )
-    }
+    var item by remember { mutableStateOf(AccessoriesDTO(vehicleId = vehicleId, date = getShortDate().encodeAppDate())) }
     val fieldModifier = Modifier.fillMaxWidth()
 
     ToolkitScaffold(
         topBar = {
             TopBar(
-                title = stringResource(R.string.create_accessories_title),
+                title = stringResource(R.string.accessories_create_title),
                 menuIcon = if (item.isValid) ToolkitIconCatalog.Save else null,
                 onBackPressed = onBackPressed,
                 onClickMenu = { onSave(item) }

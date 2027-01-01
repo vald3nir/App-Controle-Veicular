@@ -1,4 +1,4 @@
-package com.vald3nir.controleveicular.presentation.features.vehicles.details
+package com.vald3nir.controleveicular.presentation.features.vehicles.services
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -7,9 +7,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -36,14 +33,13 @@ import com.vald3nir.toolkit.designsystem.templates.ToolkitLoadingFullscreen
 import com.vald3nir.toolkit.designsystem.templates.ToolkitScaffold
 
 @Composable
-internal fun VehicleDetailsScreen(
-    viewModel: VehicleDetailsViewModel = hiltViewModel(),
+internal fun VehicleServicesScreen(
+    viewModel: VehicleServicesViewModel = hiltViewModel(),
     vehicleId: String,
     onRedirectToInputReports: (FeaturesEnum) -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val uiModel by viewModel.uiModel.collectAsStateWithLifecycle()
-    var showAddVehicleDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(vehicleId) {
         viewModel.selectedVehicleIdFlow.value = vehicleId
@@ -54,30 +50,20 @@ internal fun VehicleDetailsScreen(
         else -> ScreenContent(
             uiModel = uiModel,
             onBackPressed = viewModel::navigateBack,
-            onClickEditVehicle = { showAddVehicleDialog = true },
             onRedirectToInputReports = onRedirectToInputReports,
-        )
-    }
-
-    if (showAddVehicleDialog) {
-        EditVehicleDialog(
-            vehicle = uiModel.vehicle,
-            onSave = viewModel::updateVehicle,
-            onDismissDialog = { showAddVehicleDialog = false }
         )
     }
 }
 
 @Composable
 private fun ScreenContent(
-    uiModel: VehicleDetailsUiModel,
+    uiModel: VehicleServicesUiModel,
     onBackPressed: () -> Unit = {},
-    onClickEditVehicle: () -> Unit = {},
     onRedirectToInputReports: (FeaturesEnum) -> Unit = {},
 ) {
     ToolkitScaffold(
         topBar = {
-            TopBar(title = stringResource(R.string.vehicle_details_title), onBackPressed = onBackPressed)
+            TopBar(title = stringResource(R.string.vehicle_services_title), onBackPressed = onBackPressed)
         },
         content = {
             LazyColumn(
@@ -87,7 +73,7 @@ private fun ScreenContent(
 
                 uiModel.vehicle?.let { vehicle ->
                     item {
-                        ToolkitText(text = "Meu Veiculo", style = ToolkitTextStyle.TitleMedium)
+                        ToolkitText(text = stringResource(R.string.vehicle_label), style = ToolkitTextStyle.BodySmall)
                         ToolkitItemList(
                             item = ToolkitItemListUiModel(
                                 title = vehicle.plate.orEmpty(),
@@ -95,12 +81,10 @@ private fun ScreenContent(
                                 icon = ToolkitIconCatalog.DirectionsCar,
                                 iconTint = Color(0xFF4285F4)
                             ),
-                            imageVector = ToolkitIconCatalog.Edit,
-                            onClick = { onClickEditVehicle() },
                             showDivider = false
                         )
                         ToolkitSpaceHeight()
-                        ToolkitText(text = "Serviços", style = ToolkitTextStyle.TitleMedium)
+                        ToolkitText(text = stringResource(R.string.services_label), style = ToolkitTextStyle.BodySmall)
                         ToolkitSpaceHeight(ToolkitSpacingSm)
                     }
                 }
@@ -130,7 +114,7 @@ private fun ScreenContent(
 
 @AppPreview
 @Composable
-private fun Preview(@PreviewParameter(VehicleDetailsProvider::class) uiModel: VehicleDetailsUiModel) {
+private fun Preview(@PreviewParameter(VehicleServicesProvider::class) uiModel: VehicleServicesUiModel) {
     ToolkitPreviewContainer {
         ScreenContent(uiModel = uiModel)
     }

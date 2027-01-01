@@ -13,5 +13,4 @@ internal enum class FeaturesEnum(val type: String, val description: String, val 
     TRAFFIC_VIOLATIONS(type = "Multas", description = "Infrações de trânsito", icon = ToolkitIconCatalog.Warning),
     INSURANCE(type = "Seguros", description = "Gestão de seguros veiculares", icon = ToolkitIconCatalog.CarCrash),
     PURCHASE_AND_SALE(type = "Compra e venda", description = "Histórico patrimonial do veículo", icon = ToolkitIconCatalog.SwapHoriz),
-    FINANCING(type = "Financiamento", description = "Parcelas e vencimentos do boleto", icon = ToolkitIconCatalog.AccountBalance),
 }

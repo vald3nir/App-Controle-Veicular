@@ -3,7 +3,6 @@
 package com.vald3nir.controleveicular.presentation.features.reports.relatorio
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,71 +16,142 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import com.vald3nir.controleveicular.domain.models.CategoriaRelatorio
-import com.vald3nir.controleveicular.domain.utils.emReais
-import com.vald3nir.controleveicular.presentation.components.TelaBase
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.vald3nir.controleveicular.R
+import com.vald3nir.controleveicular.presentation.components.TopBar
+import com.vald3nir.toolkit.core.baseclasses.BaseUiState
+import com.vald3nir.toolkit.core.utils.extensions.toMoney
+import com.vald3nir.toolkit.designsystem.components.ToolkitSpacingMd
+import com.vald3nir.toolkit.designsystem.components.ToolkitSpacingSm
+import com.vald3nir.toolkit.designsystem.components.icons.ToolkitIcon
+import com.vald3nir.toolkit.designsystem.templates.ToolkitLoadingFullscreen
+import com.vald3nir.toolkit.designsystem.templates.ToolkitScaffold
 
 @Composable
 internal fun RelatorioScreen(
+    vehicleId: String,
     viewModel: RelatorioViewModel = hiltViewModel(),
-    onVoltar: () -> Unit,
 ) {
-    val relatorio by viewModel.relatorio.collectAsState()
-    val veiculo by viewModel.veiculo.collectAsState()
-    val totalGastos = relatorio.totalGastos
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val uiModel by viewModel.uiModel.collectAsStateWithLifecycle()
 
-    TelaBase(titulo = "Relatório de gastos", onVoltar = onVoltar) { padding ->
-        LazyColumn(
-            modifier = Modifier.padding(padding).fillMaxSize(),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item {
-                veiculo?.let {
-                    Text("${it.nome} • ${it.placa}", style = MaterialTheme.typography.titleMedium)
-                }
-            }
-            items(CategoriaRelatorio.entries.toList()) { categoria ->
-                val valor = relatorio.total(categoria)
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text(categoria.titulo, style = MaterialTheme.typography.titleMedium)
-                            Text(valor.emReais(), style = MaterialTheme.typography.titleMedium)
-                        }
-                        // A venda é receita, então só os gastos entram na proporção.
-                        if (categoria != CategoriaRelatorio.VENDA && totalGastos > 0) {
-                            LinearProgressIndicator(
-                                progress = { (valor / totalGastos).toFloat().coerceIn(0f, 1f) },
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
-                    }
-                }
-            }
-            item {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("Total de gastos", style = MaterialTheme.typography.titleSmall)
-                        Text(totalGastos.emReais(), style = MaterialTheme.typography.headlineSmall)
-                        if (relatorio.total(CategoriaRelatorio.VENDA) > 0) {
-                            Text(
-                                text = "Resultado (venda − gastos): ${relatorio.resultado.emReais()}",
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                        }
-                    }
-                }
-            }
-        }
+    LaunchedEffect(vehicleId) {
+        viewModel.selectedVehicleIdFlow.value = vehicleId
     }
+
+    if (uiState is BaseUiState.LoadingState) {
+        ToolkitLoadingFullscreen()
+        return
+    }
+
+    ToolkitScaffold(
+        topBar = {
+            TopBar(
+                title = stringResource(R.string.report_home_title),
+                onBackPressed = viewModel::navigateBack,
+            )
+        },
+        content = {
+            PullToRefreshBox(
+                isRefreshing = uiModel.isRefreshing,
+                onRefresh = viewModel::onRefresh,
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(ToolkitSpacingMd),
+                    verticalArrangement = Arrangement.spacedBy(ToolkitSpacingSm),
+                ) {
+                    uiModel.vehicle?.let { vehicle ->
+                        item {
+                            Text(
+                                text = "${vehicle.description.orEmpty()} • ${vehicle.plate.orEmpty()}",
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                        }
+                    }
+
+                    items(uiModel.topics, key = { it.feature.name }) { topic ->
+                        val progress = if (uiModel.totalExpenses > 0.0) {
+                            (topic.expenses / uiModel.totalExpenses).toFloat().coerceIn(0f, 1f)
+                        } else {
+                            0f
+                        }
+                        Card(modifier = Modifier.fillMaxWidth()) {
+                            androidx.compose.foundation.layout.Column(
+                                modifier = Modifier.padding(ToolkitSpacingMd),
+                                verticalArrangement = Arrangement.spacedBy(ToolkitSpacingSm),
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(ToolkitSpacingSm),
+                                ) {
+                                    ToolkitIcon(imageVector = topic.feature.icon)
+                                    androidx.compose.foundation.layout.Column(modifier = Modifier.weight(1f)) {
+                                        Text(topic.feature.type, style = MaterialTheme.typography.titleMedium)
+                                        Text(topic.feature.description, style = MaterialTheme.typography.bodySmall)
+                                    }
+                                    Text(topic.expenses.toMoney(), style = MaterialTheme.typography.titleMedium)
+                                }
+                                if (uiModel.totalExpenses > 0.0) {
+                                    LinearProgressIndicator(
+                                        progress = { progress },
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
+                                if (topic.sales > 0.0) {
+                                    Text(
+                                        text = stringResource(R.string.report_sales_total, topic.sales.toMoney()),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    item {
+                        Card(
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            ),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            androidx.compose.foundation.layout.Column(
+                                modifier = Modifier.padding(ToolkitSpacingMd),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Text(
+                                    stringResource(R.string.report_total_expenses),
+                                    style = MaterialTheme.typography.titleSmall,
+                                )
+                                Text(
+                                    uiModel.totalExpenses.toMoney(),
+                                    style = MaterialTheme.typography.headlineSmall,
+                                )
+                                if (uiModel.totalSales > 0.0) {
+                                    Text(
+                                        stringResource(
+                                            R.string.report_net_result,
+                                            (uiModel.totalSales - uiModel.totalExpenses).toMoney(),
+                                        ),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+    )
 }

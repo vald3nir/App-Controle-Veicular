@@ -114,7 +114,7 @@ private fun EmptyState(onClickAddData: () -> Unit = {}, onBackPressed: () -> Uni
                     .fillMaxWidth()
                     .weight(1f),
                 title = stringResource(R.string.global_empty_state_message),
-                btnText = stringResource(R.string.global_empty_state_btn_label),
+                btnText = stringResource(R.string.global_empty_state_button),
                 imageVector = ToolkitIconCatalog.ShoppingCart,
                 onClickBtn = onClickAddData,
             )
@@ -125,7 +125,7 @@ private fun EmptyState(onClickAddData: () -> Unit = {}, onBackPressed: () -> Uni
 @Composable
 private fun TopBar(onBackPressed: () -> Unit) {
     TopBar(
-        title = stringResource(R.string.home_accessories_title),
+        title = stringResource(R.string.accessories_home_title),
         onBackPressed = onBackPressed
     )
 }

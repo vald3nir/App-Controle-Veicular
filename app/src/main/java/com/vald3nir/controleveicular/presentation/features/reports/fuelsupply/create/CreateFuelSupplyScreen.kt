@@ -67,7 +67,7 @@ private fun ScreenContent(
     ToolkitScaffold(
         topBar = {
             TopBar(
-                title = stringResource(R.string.create_accessories_title),
+                title = stringResource(R.string.fuel_supply_create_title),
                 menuIcon = if (item.isValid) ToolkitIconCatalog.Save else null,
                 onBackPressed = onBackPressed,
                 onClickMenu = { onSave(item) }
@@ -101,13 +101,13 @@ private fun ScreenContent(
                 ToolkitInputInteger(
                     inputValue = item.liters.toIntOrZero(),
                     onValueChange = { item = item.copy(liters = it.toDouble()) },
-                    label = stringResource(if (item.type == FuelSupplyTypeEnum.ELETRICO.type) R.string.global_hours else R.string.global_liters),
+                    label = stringResource(if (item.type == FuelSupplyTypeEnum.ELETRICO.type) R.string.fuel_supply_hours else R.string.fuel_supply_liters),
                     modifier = fieldModifier,
                 )
 
                 ToolkitSelectionOptions(
                     modifier = fieldModifier,
-                    label = stringResource(R.string.type_fuel_supply_label),
+                    label = stringResource(R.string.fuel_supply_type_label),
                     options = typeOptions,
                     selectedOption = item.type,
                     onOptionSelected = { item = item.copy(type = it) },

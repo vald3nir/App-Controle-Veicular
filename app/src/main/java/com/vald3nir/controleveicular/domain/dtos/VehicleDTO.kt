@@ -11,5 +11,11 @@ data class VehicleDTO(
     @SerialName("plate") val plate: String? = null,
     @SerialName("type") val type: String? = null,
     @SerialName("description") val description: String? = null,
+    @SerialName("marked_as_sold") val markedAsSold: Boolean? = null,
     @SerialName("owner") val owner: String? = null,
-)
+) {
+    val isValid: Boolean
+        get() {
+            return !plate.isNullOrBlank() && !description.isNullOrBlank() && type != null
+        }
+}

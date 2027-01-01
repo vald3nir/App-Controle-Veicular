@@ -21,7 +21,7 @@ android {
     defaultConfig {
         applicationId = namespace
         versionCode = 1
-        versionName = "2026.1.0"
+        versionName = "2027.1.0"
         buildConfigField("String", "APP_PRIVACY_POLICY_URL", parameters.appPrivacyPolicyURL)
         buildConfigField("String", "APP_TERMS_USE_URL", parameters.termsUseURL)
         buildConfigField("String", "WEB_GOOGLE_CLIENT_ID", parameters.webGoogleClientID)

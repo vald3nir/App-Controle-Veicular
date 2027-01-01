@@ -56,7 +56,7 @@ internal class AccessoriesUseCase @Inject constructor(
 
     suspend fun insertItem(item: AccessoriesDTO) {
         val newItem = item.copy(uuid = generateUUID(), updatedAt = getISODate())
-        log("insert item -> ${item.toJson()}")
+        log("insert item -> ${newItem.toJson()}")
         dataSource.insert(newItem)
         updateStateFlow(item.vehicleId.orEmpty())
     }

@@ -1,4 +1,4 @@
-package com.vald3nir.controleveicular.presentation.features.vehicles.selection
+package com.vald3nir.controleveicular.presentation.features.vehicles.home
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,15 +32,16 @@ import com.vald3nir.toolkit.designsystem.templates.ToolkitLoadingFullscreen
 import com.vald3nir.toolkit.designsystem.templates.ToolkitScaffold
 
 @Composable
-internal fun SelectVehicleScreen(
-    viewModel: SelectVehicleViewModel = hiltViewModel(),
-    onRedirectToDetails: (id: String) -> Unit,
+internal fun HomeVehicleScreen(
+    viewModel: HomeVehicleViewModel = hiltViewModel(),
+    onRedirectToServices: (id: String) -> Unit,
+    onRedirectToEdit: (id: String) -> Unit,
+    onRedirectToCreate: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val uiModel by viewModel.uiModel.collectAsStateWithLifecycle()
-    var showAddVehicleDialog by remember { mutableStateOf(false) }
     var showLogoutDialog by remember { mutableStateOf(false) }
-    val onClickAddVehicle: () -> Unit = { showAddVehicleDialog = true }
+    val onClickAddVehicle: () -> Unit = onRedirectToCreate
     val onAvatarClick: () -> Unit = { showLogoutDialog = true }
 
     when (uiState) {
@@ -54,15 +55,10 @@ internal fun SelectVehicleScreen(
             uiModel = uiModel,
             onClickAddVehicle = onClickAddVehicle,
             onAvatarClick = onAvatarClick,
-            onRedirectToDetails = onRedirectToDetails,
+            onRedirectToServices = onRedirectToServices,
+            onRedirectToEdit = onRedirectToEdit,
             onRefresh = viewModel::onRefresh,
             onDelete = viewModel::deleteVehicle
-        )
-    }
-    if (showAddVehicleDialog) {
-        AddVehicleDialog(
-            onSave = viewModel::insertVehicle,
-            onDismissDialog = { showAddVehicleDialog = false }
         )
     }
     if (showLogoutDialog) {
@@ -76,10 +72,11 @@ internal fun SelectVehicleScreen(
 
 @Composable
 private fun ScreenContent(
-    uiModel: SelectVehicleUiModel,
+    uiModel: HomeVehicleUiModel,
     onAvatarClick: () -> Unit = {},
     onClickAddVehicle: () -> Unit = {},
-    onRedirectToDetails: (id: String) -> Unit = {},
+    onRedirectToServices: (id: String) -> Unit = {},
+    onRedirectToEdit: (id: String) -> Unit = {},
     onRefresh: () -> Unit = {},
     onDelete: (id: String) -> Unit = {},
 ) {
@@ -111,8 +108,10 @@ private fun ScreenContent(
                             title = item.plate.orEmpty(),
                             subTitle = item.description.orEmpty(),
                             description = item.type.orEmpty(),
-                            icon = ToolkitIconCatalog.DirectionsCar,
-                            onClick = { onRedirectToDetails(id) },
+                            icon = item.icon(),
+                            iconTint = item.iconColor(),
+                            onClick = { onRedirectToServices(id) },
+                            onClickEdit = { onRedirectToEdit(id) },
                             onClickDelete = { onDelete(id) },
                         )
                     }
@@ -125,7 +124,7 @@ private fun ScreenContent(
 
 @Composable
 private fun EmptyState(
-    uiModel: SelectVehicleUiModel,
+    uiModel: HomeVehicleUiModel,
     onAvatarClick: () -> Unit = {},
     onClickAddVehicle: () -> Unit = {}
 ) {
@@ -142,8 +141,8 @@ private fun EmptyState(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
-                title = stringResource(R.string.home_empty_state_message),
-                btnText = stringResource(R.string.home_empty_state_btn_label),
+                title = stringResource(R.string.vehicle_home_empty_state_message),
+                btnText = stringResource(R.string.vehicle_home_empty_state_button),
                 imageVector = ToolkitIconCatalog.DirectionsCar,
                 onClickBtn = onClickAddVehicle,
             )
@@ -154,7 +153,7 @@ private fun EmptyState(
 
 @AppPreview
 @Composable
-private fun PreviewContent(@PreviewParameter(SelectVehicleProvider::class) uiModel: SelectVehicleUiModel) {
+private fun PreviewContent(@PreviewParameter(HomeVehicleProvider::class) uiModel: HomeVehicleUiModel) {
     ToolkitPreviewContainer {
         ScreenContent(uiModel = uiModel)
     }
@@ -162,7 +161,7 @@ private fun PreviewContent(@PreviewParameter(SelectVehicleProvider::class) uiMod
 
 @AppPreview
 @Composable
-private fun PreviewEmptyState(@PreviewParameter(SelectVehicleProvider::class) uiModel: SelectVehicleUiModel) {
+private fun PreviewEmptyState(@PreviewParameter(HomeVehicleProvider::class) uiModel: HomeVehicleUiModel) {
     ToolkitPreviewContainer {
         EmptyState(uiModel = uiModel)
     }

@@ -64,7 +64,7 @@ private fun ScreenContent(
     ToolkitScaffold(
         topBar = {
             TopBar(
-                title = stringResource(R.string.edit_accessories_title),
+                title = stringResource(R.string.accessories_edit_title),
                 menuIcon = if (item.isValid) ToolkitIconCatalog.Save else null,
                 onBackPressed = onBackPressed,
                 onClickMenu = { onSave(item) }
