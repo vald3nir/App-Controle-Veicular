@@ -77,5 +77,14 @@
     <string name="report_total_expenses">Total de gastos</string>
     <string name="report_sales_total">Vendas: %1$s</string>
     <string name="report_net_result">Resultado líquido (vendas − gastos): %1$s</string>
+    <string name="report_export_pdf">Exportar relatório em PDF</string>
+    <string name="report_export_title">Exportar relatório</string>
+    <string name="report_export_description">Selecione as categorias que deseja incluir no PDF. Os lançamentos serão organizados por mês, como uma fatura.</string>
+    <string name="report_export_selected_count">%1$d categorias selecionadas</string>
+    <string name="report_export_select_all">Selecionar todas</string>
+    <string name="report_export_clear">Limpar seleção</string>
+    <string name="report_export_save">Salvar PDF</string>
+    <string name="report_export_success">PDF salvo com sucesso.</string>
+    <string name="report_export_error">Não foi possível salvar o PDF: %1$s</string>
 
 </resources>

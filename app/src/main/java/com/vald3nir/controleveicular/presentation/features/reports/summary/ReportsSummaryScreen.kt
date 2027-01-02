@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -39,6 +40,7 @@ import com.vald3nir.toolkit.designsystem.templates.ToolkitScaffold
 @Composable
 internal fun ReportsSummaryScreen(
     vehicleId: String,
+    onExportPdf: () -> Unit,
     viewModel: ReportsSummaryViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -77,6 +79,15 @@ internal fun ReportsSummaryScreen(
                                 text = "${vehicle.description.orEmpty()} • ${vehicle.plate.orEmpty()}",
                                 style = MaterialTheme.typography.titleMedium,
                             )
+                        }
+                    }
+
+                    item {
+                        Button(
+                            onClick = onExportPdf,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(R.string.report_export_pdf))
                         }
                     }
 

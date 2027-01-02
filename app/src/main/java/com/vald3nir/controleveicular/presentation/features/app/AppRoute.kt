@@ -26,6 +26,10 @@ internal sealed class AppRoute {
     data class Report(val vehicleId: String) : AppRoute()
 
     @Serializable
+    @SerialName("report_export_pdf")
+    data class ReportExportPdf(val vehicleId: String) : AppRoute()
+
+    @Serializable
     @SerialName("report_home_accessories")
     data class ReportHomeAccessories(val vehicleId: String) : AppRoute()
 

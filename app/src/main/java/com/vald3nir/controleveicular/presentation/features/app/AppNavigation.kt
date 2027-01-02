@@ -23,6 +23,7 @@ import com.vald3nir.controleveicular.presentation.features.reports.maintenance.h
 import com.vald3nir.controleveicular.presentation.features.reports.purchaseandsales.create.CreatePurchaseAndSalesScreen
 import com.vald3nir.controleveicular.presentation.features.reports.purchaseandsales.edit.EditPurchaseAndSalesScreen
 import com.vald3nir.controleveicular.presentation.features.reports.purchaseandsales.home.HomePurchaseAndSalesScreen
+import com.vald3nir.controleveicular.presentation.features.reports.export.ReportExportScreen
 import com.vald3nir.controleveicular.presentation.features.reports.summary.ReportsSummaryScreen
 import com.vald3nir.controleveicular.presentation.features.reports.taxes.create.CreateTaxesScreen
 import com.vald3nir.controleveicular.presentation.features.reports.taxes.edit.EditTaxesScreen
@@ -91,7 +92,15 @@ internal fun AppNavigation(modifier: Modifier = Modifier, navController: NavHost
         }
 
         composable<AppRoute.Report> {
-            ReportsSummaryScreen(vehicleId = it.getVehicleId())
+            val vehicleId = it.getVehicleId()
+            ReportsSummaryScreen(
+                vehicleId = vehicleId,
+                onExportPdf = { navController.navigate(AppRoute.ReportExportPdf(vehicleId)) },
+            )
+        }
+
+        composable<AppRoute.ReportExportPdf> {
+            ReportExportScreen(vehicleId = it.getVehicleId())
         }
 
         composable<AppRoute.ReportHomeAccessories> { entry ->
