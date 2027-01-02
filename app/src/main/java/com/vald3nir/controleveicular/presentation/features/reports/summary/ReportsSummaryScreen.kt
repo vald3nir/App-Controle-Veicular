@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package com.vald3nir.controleveicular.presentation.features.reports.relatorio
+package com.vald3nir.controleveicular.presentation.features.reports.summary
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -37,9 +37,9 @@ import com.vald3nir.toolkit.designsystem.templates.ToolkitLoadingFullscreen
 import com.vald3nir.toolkit.designsystem.templates.ToolkitScaffold
 
 @Composable
-internal fun RelatorioScreen(
+internal fun ReportsSummaryScreen(
     vehicleId: String,
-    viewModel: RelatorioViewModel = hiltViewModel(),
+    viewModel: ReportsSummaryViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val uiModel by viewModel.uiModel.collectAsStateWithLifecycle()

@@ -1,4 +1,4 @@
-package com.vald3nir.controleveicular.presentation.features.reports.relatorio
+package com.vald3nir.controleveicular.presentation.features.reports.summary
 
 import androidx.lifecycle.viewModelScope
 import com.vald3nir.controleveicular.domain.dtos.AccessoriesDTO
@@ -6,6 +6,7 @@ import com.vald3nir.controleveicular.domain.dtos.FuelSupplyDTO
 import com.vald3nir.controleveicular.domain.dtos.InsuranceDTO
 import com.vald3nir.controleveicular.domain.dtos.MaintenanceDTO
 import com.vald3nir.controleveicular.domain.dtos.PurchaseAndSalesDTO
+import com.vald3nir.controleveicular.domain.dtos.ReportsTopicDTO
 import com.vald3nir.controleveicular.domain.dtos.TaxesDTO
 import com.vald3nir.controleveicular.domain.dtos.TrafficViolationDTO
 import com.vald3nir.controleveicular.domain.dtos.VehicleDTO
@@ -31,7 +32,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
@@ -39,7 +39,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-internal class RelatorioViewModel @Inject constructor(
+internal class ReportsSummaryViewModel @Inject constructor(
     private val vehicleUseCase: VehicleUseCase,
     private val accessoriesUseCase: AccessoriesUseCase,
     private val fuelSupplyUseCase: FuelSupplyUseCase,
@@ -54,10 +54,10 @@ internal class RelatorioViewModel @Inject constructor(
     val selectedVehicleIdFlow = MutableStateFlow<String?>(null)
     private val isRefreshing = MutableStateFlow(false)
 
-    val uiModel: StateFlow<RelatorioUiModel> = selectedVehicleIdFlow
+    val uiModel: StateFlow<ReportsSummaryUiModel> = selectedVehicleIdFlow
         .flatMapLatest { vehicleId ->
             if (vehicleId.isNullOrBlank()) {
-                flowOf(RelatorioUiModel())
+                flowOf(ReportsSummaryUiModel())
             } else {
                 loadReport(vehicleId).onStart {
                     notifyState(BaseUiState.LoadingState)
@@ -74,10 +74,10 @@ internal class RelatorioViewModel @Inject constructor(
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = RelatorioUiModel(),
+            initialValue = ReportsSummaryUiModel(),
         )
 
-    private fun loadReport(vehicleId: String): Flow<RelatorioUiModel> {
+    private fun loadReport(vehicleId: String): Flow<ReportsSummaryUiModel> {
         val vehicleAndOperatingCosts = combine(
             vehicleUseCase.loadByIdFlow(vehicleId),
             accessoriesUseCase.loadItemsStateFlow(vehicleId),
@@ -116,39 +116,39 @@ internal class RelatorioViewModel @Inject constructor(
                 .sumOf { it.value.orZero() }
 
             val topicsByFeature = listOf(
-                RelatorioTopicUiModel(
+                ReportsTopicDTO(
                     feature = FeaturesEnum.FUEL_SUPPLY,
                     expenses = vehicleSources.fuelSupplies.sumOf { it.value.orZero() },
                 ),
-                RelatorioTopicUiModel(
+                ReportsTopicDTO(
                     feature = FeaturesEnum.ACCESSORIES,
                     expenses = vehicleSources.accessories.sumOf { it.value.orZero() },
                 ),
-                RelatorioTopicUiModel(
+                ReportsTopicDTO(
                     feature = FeaturesEnum.MAINTENANCE,
                     expenses = vehicleSources.maintenance
                         .filterNot { it.isRecurring == true }
                         .sumOf { it.value.orZero() },
                 ),
-                RelatorioTopicUiModel(
+                ReportsTopicDTO(
                     feature = FeaturesEnum.PREVENTIVE_MAINTENANCE,
                     expenses = vehicleSources.maintenance
                         .filter { it.isRecurring == true }
                         .sumOf { it.value.orZero() },
                 ),
-                RelatorioTopicUiModel(
+                ReportsTopicDTO(
                     feature = FeaturesEnum.TAXES,
                     expenses = otherSources.taxes.sumOf { it.value.orZero() },
                 ),
-                RelatorioTopicUiModel(
+                ReportsTopicDTO(
                     feature = FeaturesEnum.TRAFFIC_VIOLATIONS,
                     expenses = otherSources.trafficViolations.sumOf { it.value.orZero() },
                 ),
-                RelatorioTopicUiModel(
+                ReportsTopicDTO(
                     feature = FeaturesEnum.INSURANCE,
                     expenses = otherSources.insurances.sumOf { it.value.orZero() },
                 ),
-                RelatorioTopicUiModel(
+                ReportsTopicDTO(
                     feature = FeaturesEnum.PURCHASE_AND_SALE,
                     expenses = purchaseExpenses,
                     sales = sales,
@@ -159,7 +159,7 @@ internal class RelatorioViewModel @Inject constructor(
                 .filterNot { it == FeaturesEnum.REPORT }
                 .mapNotNull { topicsByFeature[it] }
 
-            RelatorioUiModel(
+            ReportsSummaryUiModel(
                 vehicle = vehicleSources.vehicle,
                 topics = topics,
                 totalExpenses = topics.sumOf { it.expenses },

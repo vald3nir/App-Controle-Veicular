@@ -23,7 +23,7 @@ import com.vald3nir.controleveicular.presentation.features.reports.maintenance.h
 import com.vald3nir.controleveicular.presentation.features.reports.purchaseandsales.create.CreatePurchaseAndSalesScreen
 import com.vald3nir.controleveicular.presentation.features.reports.purchaseandsales.edit.EditPurchaseAndSalesScreen
 import com.vald3nir.controleveicular.presentation.features.reports.purchaseandsales.home.HomePurchaseAndSalesScreen
-import com.vald3nir.controleveicular.presentation.features.reports.relatorio.RelatorioScreen
+import com.vald3nir.controleveicular.presentation.features.reports.summary.ReportsSummaryScreen
 import com.vald3nir.controleveicular.presentation.features.reports.taxes.create.CreateTaxesScreen
 import com.vald3nir.controleveicular.presentation.features.reports.taxes.edit.EditTaxesScreen
 import com.vald3nir.controleveicular.presentation.features.reports.taxes.home.HomeTaxesScreen
@@ -91,7 +91,7 @@ internal fun AppNavigation(modifier: Modifier = Modifier, navController: NavHost
         }
 
         composable<AppRoute.Report> {
-            RelatorioScreen(vehicleId = it.getVehicleId())
+            ReportsSummaryScreen(vehicleId = it.getVehicleId())
         }
 
         composable<AppRoute.ReportHomeAccessories> { entry ->
