@@ -5,7 +5,6 @@ import com.toolkit.plugs.setupSigningConfigs
 plugins {
     alias(libs.plugins.toolkit.application)
     alias(libs.plugins.toolkit.di.hilt)
-    alias(libs.plugins.toolkit.room)
     alias(libs.plugins.toolkit.network)
     alias(libs.plugins.baselineprofile)
     alias(libs.plugins.gms)
@@ -25,7 +24,6 @@ android {
         buildConfigField("String", "APP_PRIVACY_POLICY_URL", parameters.appPrivacyPolicyURL)
         buildConfigField("String", "APP_TERMS_USE_URL", parameters.termsUseURL)
         buildConfigField("String", "WEB_GOOGLE_CLIENT_ID", parameters.webGoogleClientID)
-        buildConfigField("int", "DB_VERSION", versionCode.toString()) // todo valdenir remover
         buildConfigField("String", "SUPABASE_URL", parameters.supabaseUrl)
         buildConfigField("String", "SUPABASE_KEY", parameters.supabaseKey)
     }
